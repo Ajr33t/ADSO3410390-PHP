@@ -2,7 +2,7 @@
 
 class Empleado
 {
-    // ATRIBUTOS DE LA CLASE
+    // ATRIBUTOS DE LA CLASE (encapsulados con private)
     private $nombre;
     private $sueldo;
     private $email;
@@ -10,52 +10,123 @@ class Empleado
     private $peso;
     private $altura;
 
-    // METODO PARA INICIALIZAR TODOS LOS ATRIBUTOS
+    // CONSTRUCTOR: se dispara automáticamente al crear el objeto
+    public function __construct($nombre, $sueldo, $email, $fechaNacimiento, $peso, $altura)
+    {
+        $this->inicializar($nombre, $sueldo, $email, $fechaNacimiento, $peso, $altura);
+    }
+
+    // MÉTODO PARA INICIALIZAR TODOS LOS ATRIBUTOS
     public function inicializar($nombre, $sueldo, $email, $fechaNacimiento, $peso, $altura)
     {
-        $this->nombre = $nombre;
-        $this->sueldo = $sueldo;
-        $this->email = $email;
+        $this->nombre          = $nombre;
+        $this->sueldo          = (float) $sueldo;
+        $this->email           = $email;
         $this->fechaNacimiento = $fechaNacimiento;
-        $this->peso = $peso;
-        $this->altura = $altura;
+        $this->peso            = (float) $peso;
+        $this->altura          = (float) $altura;
     }
 
-    // METODO PRIVADO QUE EVALUA SI EL SUELDO SUPERA LOS $2.000.000
+    // DESTRUCTOR
+    public function __destruct()
+    {
+        // Se puede usar para liberar recursos.
+    }
+
+    // ==================== GETTERS ====================
+    public function getNombre()
+    {
+        return $this->nombre;
+    }
+    public function getSueldo()
+    {
+        return $this->sueldo;
+    }
+    public function getEmail()
+    {
+        return $this->email;
+    }
+    public function getFechaNacimiento()
+    {
+        return $this->fechaNacimiento;
+    }
+    public function getPeso()
+    {
+        return $this->peso;
+    }
+    public function getAltura()
+    {
+        return $this->altura;
+    }
+
+    // ==================== SETTERS ====================
+    public function setNombre($nombre)
+    {
+        $this->nombre = $nombre;
+    }
+    public function setSueldo($sueldo)
+    {
+        $this->sueldo = (float) $sueldo;
+    }
+    public function setEmail($email)
+    {
+        $this->email = $email;
+    }
+    public function setFechaNacimiento($fecha)
+    {
+        $this->fechaNacimiento = $fecha;
+    }
+    public function setPeso($peso)
+    {
+        $this->peso = (float) $peso;
+    }
+    public function setAltura($altura)
+    {
+        $this->altura = (float) $altura;
+    }
+
+    // MÉTODO PRIVADO QUE EVALÚA SI EL SUELDO SUPERA LOS $2.000.000
     private function debePagarImpuestos($sueldo)
     {
-        if ($sueldo > 2000000) {
-            return true;
-        } else {
-            return false;
-        }
+        return $sueldo > 2000000;
     }
 
-    // SEGUNDO METODO: IMPRIME EL NOMBRE Y SI DEBE O NO PAGAR IMPUESTOS
+    // MÉTODO QUE IMPRIME EL NOMBRE Y SI DEBE O NO PAGAR IMPUESTOS
     public function imprimirImpuestos()
     {
-        echo "Empleado: " . $this->nombre . "<br>";
+        echo "<p class='dato'><strong>Empleado:</strong> " . htmlspecialchars($this->nombre) . "</p>";
 
         if ($this->debePagarImpuestos($this->sueldo)) {
-            echo "Debe pagar impuestos.<br>";
+            echo "<p class='resultado si'>✔ Debe pagar impuestos.</p>";
         } else {
-            echo "No debe pagar impuestos.<br>";
+            echo "<p class='resultado no'>✘ No debe pagar impuestos.</p>";
         }
     }
 
-    // METODO PARA CALCULAR LA EDAD Y VERIFICAR SI PUEDE VOTAR
+    // MÉTODO PARA CALCULAR LA EDAD Y VERIFICAR SI PUEDE VOTAR
     public function verificarVotacion()
     {
         $fechaNac = new DateTime($this->fechaNacimiento);
-        $hoy = new DateTime();
-        $edad = $hoy->diff($fechaNac)->y;
+        $hoy      = new DateTime();
+        $edad     = $hoy->diff($fechaNac)->y;
 
-        echo "Edad de " . $this->nombre . ": " . $edad . " años.<br>";
+        echo "<p class='dato'><strong>Edad de " . htmlspecialchars($this->nombre) . ":</strong> " . $edad . " años.</p>";
 
         if ($edad >= 18) {
-            echo "Puede votar.<br>";
+            echo "<p class='resultado si'>✔ Puede votar.</p>";
         } else {
-            echo "No puede votar.<br>";
+            echo "<p class='resultado no'>✘ No puede votar.</p>";
         }
+    }
+
+    // MÉTODO EXTRA: MUESTRA TODOS LOS DATOS DEL EMPLEADO
+    public function mostrarDatos()
+    {
+        echo "<p class='dato'><strong>Nombre:</strong> "           . htmlspecialchars($this->nombre) . "</p>";
+        echo "<p class='dato'><strong>Sueldo:</strong> $"          . number_format($this->sueldo, 0, ',', '.') . "</p>";
+        echo "<p class='dato'><strong>Email:</strong> "            . htmlspecialchars($this->email) . "</p>";
+        echo "<p class='dato'><strong>Fecha nacimiento:</strong> " . htmlspecialchars($this->fechaNacimiento) . "</p>";
+        echo "<p class='dato'><strong>Peso:</strong> "             . $this->peso . " kg</p>";
+        echo "<p class='dato'><strong>Altura:</strong> "           . $this->altura . " m</p>";
     }
 }
