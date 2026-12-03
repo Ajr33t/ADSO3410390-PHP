@@ -1,19 +1,19 @@
 <?php
 
 $nombre = $_POST["txtNombre"] ?? "";
-$estudio = isset($_POST["txtTipoEstudio"]) ? $_POST["txtTipoEstudio"] : "";
-$baloncesto = $_POST["txtBaloncesto"] ?? "";
+$estudio = $_POST["txtTipoEstudio"] ?? "";
+
 $deportes = [];
-if ($_POST["txtBaloncesto"]) {
+if (!empty($_POST["txtBaloncesto"])) {
     $deportes[] = "Baloncesto";
 }
-if ($_POST["txtFutbol"]) {
+if (!empty($_POST["txtFutbol"])) {
     $deportes[] = "Futbol";
 }
-if ($_POST["txtTenis"]) {
+if (!empty($_POST["txtTenis"])) {
     $deportes[] = "Tenis";
 }
-if ($_POST["txtVoleibol"]) {
+if (!empty($_POST["txtVoleibol"])) {
     $deportes[] = "Voleibol";
 }
 
